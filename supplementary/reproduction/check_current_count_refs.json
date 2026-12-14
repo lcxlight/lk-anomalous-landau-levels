@@ -1,0 +1,28 @@
+{
+  "D13": {
+    "grid_points": 900,
+    "temperatures": 8,
+    "densities": [
+      0.01,
+      0.02
+    ],
+    "max_energy_error": 0,
+    "max_density_residual": 8.858272101952558e-11,
+    "zero_mode_selection_counts": {
+      "1": 900
+    },
+    "note": "Matches strict > E_ref production code on actual sampled fields; no assertion about arbitrary parameter sets or the exactly degenerate boundary."
+  },
+  "manuscript": {
+    "sha256": "b3073184409c552c30e0b88e60a4efde91fb23688d688b52af24f6a39ac91b73",
+    "duplicate_labels": [],
+    "reference_count": 59,
+    "missing_source_labels": []
+  },
+  "appendix": {
+    "sha256": "8c6a35c465a0e7b1bcfa80b29ba1cecf68a4beb91ddb228b042da5d4040c0b2f",
+    "duplicate_labels": [],
+    "reference_count": 110,
+    "missing_source_labels": []
+  }
+}

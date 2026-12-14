@@ -1,24 +1,17 @@
-# Data
+# Numerical data
 
-The publication ships small figure-level numerical CSVs beside their canonical
-figures. No external dataset is required for the default checks.
+This model study generates its numerical evidence from the equations in the paper; no external experimental dataset is required. Accepted small CSVs live beside their figures at `figures/appendix_numerics_fresh/` and `figures/spin_counting_diagnostics/`. These CSVs are unchanged from public baseline 0e7f6ef; the resubmission updates presentation and code-to-figure consistency.
 
-| Dataset | Produced by | Used by |
-|---|---|---|
-| `figures/appendix_numerics_fresh/appD1_lambda1_deltaOmega_M_wide_metrics.csv` | `code/figure-reproduction/Codes/make_appendix_figD1_lambda1_deltaOmega_M.py` | Appendix D.1 diagnostics |
-| `figures/appendix_numerics_fresh/appD2_lambda1_magnetization_fft_peaks.csv` | `code/figure-reproduction/Codes/make_appendix_figD2_lambda1_magnetization_fft.py` | Main Fig. 2 and Appendix Fig. D.2 frequency checks |
-| `figures/appendix_numerics_fresh/appD3_lambda1_zero_aligned_windows.csv` | `code/figure-reproduction/Codes/make_appendix_figD3_lambda1_zero_aligned_windows.py` | Appendix Fig. D.3, local-window table, and D.4 extraction |
-| `figures/appendix_numerics_fresh/appD4_lambda1_window_p1_damping.csv` | `code/figure-reproduction/Codes/make_appendix_figD4_lambda1_window_damping.py` | Main Fig. 3 and Appendix Fig. D.4 |
-| `figures/appendix_numerics_fresh/appD4_lambda1_window_p1_fit_summary.csv` | same D.4 script | D.5 effective-mass extraction |
-| `figures/appendix_numerics_fresh/appD5_lambda1_effective_mass_summary.csv` | `code/figure-reproduction/Codes/make_appendix_figD5_lambda1_effective_mass.py` | Main Fig. 4, Appendix Fig. D.5, and fitted-mass table |
-| `figures/spin_counting_diagnostics/electron_LL_near_fermi_summary_dense_public.csv` | staged electron LL diagnostic pipeline | electron chemical-potential/nearest-level-spacing figure |
+| Artifact | Meaning |
+|---|---|
+| appD1_lambda1_deltaOmega_M_wide_metrics.csv | 48 density/temperature thermodynamic summaries |
+| appD2_lambda1_magnetization_fft_peaks.csv | 6 density rows of FFT and counting-frequency evidence |
+| appD3_lambda1_zero_aligned_windows.csv | 18 W0/W1/W2 windows, endpoints and representative fields |
+| appD4_lambda1_window_p1_damping.csv | 144 p=1 amplitudes (6 densities, 3 windows, 8 temperatures) |
+| appD4_lambda1_window_p1_fit_summary.csv | 18 one-parameter LK fits |
+| appD5_lambda1_effective_mass_summary.csv | 18 fitted masses, theory comparison and plotted flags |
+| electron_LL_near_fermi_summary_dense_public.csv | 1800 dense field/density points for SM Fig. D.3 |
 
-The main-figure wrapper reads D.4 and D.5 directly from these canonical
-locations. Superseded duplicate processed inputs are excluded. Large
-exploratory sweeps, caches, backups, and private session materials are not part
-of the publication.
+Two W2 mass rows have `plotted=False`; they remain in the evidence CSV but are omitted from the corresponding SM table/figure because their damping signals are unreliable. Printed table values are rounded. Finite-window FFT peak positions need not exactly equal counting frequencies.
 
-For the headline numerical check, run the effective-mass command in
-`code/figure-reproduction/README.md`; it reports the six fitted values and the
-three approximately order-of-magnitude ratios directly from the staged D.5
-CSV.
+Use `python code/figure-reproduction/verify_data.py` to check the paper's tables and representative numerical claims. The full safe rerun is documented in the figure map. Main Fig. 3 and Fig. 4 both use the canonical D3/D4/D5 script and CSV chain, including the same upper-panel windows in Fig. 3. No legacy S4 amplitude/mass CSV is a current input.

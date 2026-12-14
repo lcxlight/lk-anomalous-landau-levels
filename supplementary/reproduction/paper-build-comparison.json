@@ -1,0 +1,170 @@
+{
+  "manuscript": {
+    "pages": 9,
+    "original_pages": 9,
+    "comparison": [
+      {
+        "page": 1,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 2,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 3,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 4,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 5,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 6,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 7,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 8,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 9,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      }
+    ]
+  },
+  "appendix": {
+    "pages": 17,
+    "original_pages": 17,
+    "comparison": [
+      {
+        "page": 1,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 2,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 3,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 4,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 5,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 6,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 7,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 8,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 9,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 10,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 11,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 12,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 13,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 14,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 15,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 16,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      },
+      {
+        "page": 17,
+        "text_identical": true,
+        "raster_identical": true,
+        "size_identical": true
+      }
+    ]
+  }
+}

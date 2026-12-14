@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-14",
+  "baseline_commit": "0e7f6eff4bbfc23ab433ff14954acdca546d38ac",
+  "source": "author-approved resubmission",
+  "files": [
+    {
+      "path": "figures/manuscript figures/main_fig1_ideal_flatband_LL_spectrum.pdf",
+      "sha256": "da735636640c1389e1ae63154e227dd3c3136dcbacc3879bf621a55e3f68bdab",
+      "source_figure_sha256": "da735636640c1389e1ae63154e227dd3c3136dcbacc3879bf621a55e3f68bdab"
+    },
+    {
+      "path": "figures/manuscript figures/main_fig2_normal_anomalous_magnetization_oscillations.pdf",
+      "sha256": "262479428a90f89a87adefca43b9f6fcd6b429799e33150112f97c15252a88dd",
+      "source_figure_sha256": "262479428a90f89a87adefca43b9f6fcd6b429799e33150112f97c15252a88dd"
+    },
+    {
+      "path": "figures/manuscript figures/main_fig3_thermal_damping_local_windows.pdf",
+      "sha256": "da315737481163fbbcbde7583a516930f15f5b617b089f250ba0e51ca8a00859",
+      "source_figure_sha256": "da315737481163fbbcbde7583a516930f15f5b617b089f250ba0e51ca8a00859"
+    },
+    {
+      "path": "figures/manuscript figures/main_fig4_effective_mass_normal_anomalous.pdf",
+      "sha256": "66007390824ef40179611db6ed647c00e6541d2d9c7831c18cf84da7e6d7770b",
+      "source_figure_sha256": "66007390824ef40179611db6ed647c00e6541d2d9c7831c18cf84da7e6d7770b"
+    },
+    {
+      "path": "paper/manuscript.tex",
+      "sha256": "b3073184409c552c30e0b88e60a4efde91fb23688d688b52af24f6a39ac91b73",
+      "source_sha256": "a5ee535d36d10c29c6398b01ed519800f2b7519ec984107f438958f7cbe9b170",
+      "only_change": "figure paths"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/slide12_gap_b2_scaling.png",
+      "sha256": "3b9983e30ceb8de7be6c600aea74a06d863b06c486b2eea530515bba2d088971",
+      "source_figure_sha256": "3b9983e30ceb8de7be6c600aea74a06d863b06c486b2eea530515bba2d088971"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD1_lambda1_deltaOmega_M_wide.pdf",
+      "sha256": "0bdbbfaef3ebdb4562e942a4b72053dc332c431af704561dcb1669872489a3c7",
+      "source_figure_sha256": "0bdbbfaef3ebdb4562e942a4b72053dc332c431af704561dcb1669872489a3c7"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD2_lambda1_magnetization_fft.pdf",
+      "sha256": "462389e49360b3bde4ea5265ece97846aeb9e74af4b79cf5c0e340ed704e918b",
+      "source_figure_sha256": "462389e49360b3bde4ea5265ece97846aeb9e74af4b79cf5c0e340ed704e918b"
+    },
+    {
+      "path": "figures/spin_counting_diagnostics/electron_mu_and_near_fermi_splitting_comparison.pdf",
+      "sha256": "434192ec39efe07706ff919a8b8490e8ae38ebf4e22b7269b0f48f7a72f4bbf4",
+      "source_figure_sha256": "434192ec39efe07706ff919a8b8490e8ae38ebf4e22b7269b0f48f7a72f4bbf4"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD3_lambda1_zero_aligned_windows.pdf",
+      "sha256": "a03a0313814fcd5fc69e140ec425ed25ca2a4a9f603e9c54997352691ec0406c",
+      "source_figure_sha256": "a03a0313814fcd5fc69e140ec425ed25ca2a4a9f603e9c54997352691ec0406c"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD4_lambda1_window_p1_damping_Rnum.pdf",
+      "sha256": "3bd73bc54dc34d15b06a8a281da27ecb3cf32a78201f0eb8f15a93c8ca3feab8",
+      "source_figure_sha256": "3bd73bc54dc34d15b06a8a281da27ecb3cf32a78201f0eb8f15a93c8ca3feab8"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD5_lambda1_effective_mass_summary.pdf",
+      "sha256": "a1fc2d9041c003c68ecacd7faca813cfbe0ea8de6e13da82f5c35b54caec13d7",
+      "source_figure_sha256": "a1fc2d9041c003c68ecacd7faca813cfbe0ea8de6e13da82f5c35b54caec13d7"
+    },
+    {
+      "path": "paper/appendix.tex",
+      "sha256": "8c6a35c465a0e7b1bcfa80b29ba1cecf68a4beb91ddb228b042da5d4040c0b2f",
+      "source_sha256": "1ef0006ea69199140879019980111aae987802101a1aa60d4d0622aef7442565",
+      "only_change": "figure paths"
+    },
+    {
+      "path": "paper/refs.bib",
+      "sha256": "658bec81114122d81865b3606cc0175671b11e8dc0e9bfc7f959fea1c5df8e77"
+    },
+    {
+      "path": "paper/manuscript.bbl",
+      "sha256": "8dcd637a87361e4a4933180f1436f199db0d36ce70fa3128be71355a030626da"
+    },
+    {
+      "path": "paper/appendix.bbl",
+      "sha256": "897f91e5ac74e4f20eff609be4a4203c0abbbd894f7fc661c24250025b2c2966"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD1_lambda1_deltaOmega_M_wide_metrics.csv",
+      "sha256": "3b4ffdba2134a46f15695c4503a4f65c267c0b26cd9d4f21069e0812601a7732"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD2_lambda1_magnetization_fft_peaks.csv",
+      "sha256": "152e2813084d992ae56c90342e5404563a8a445053eb1e36deb19d0e73d7526a"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD3_lambda1_zero_aligned_windows.csv",
+      "sha256": "171325c4cbfbddd18c9a8bfe0b768a19ca19a65b3dc01f9838218b64509b0937"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD4_lambda1_window_p1_damping.csv",
+      "sha256": "f5b5ce669f866af761da75b1b13b28bf91e3bb7a16feeae2b7ccbb80f8a29f37"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD4_lambda1_window_p1_fit_summary.csv",
+      "sha256": "88d907bf0d7601a33d60fd1122d6401463f401502d4843dc615729309a10f2ec"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD5_lambda1_effective_mass_summary.csv",
+      "sha256": "9378362e9651f712b3583ea953469f1f643f0e6304470bc74706e671773b3aa3"
+    },
+    {
+      "path": "paper/manuscript.pdf",
+      "sha256": "583e18cf0e559d65ce1719f410874bba24850187c724ab11afc055e4093989db",
+      "provenance": "compiled from staged source; all pages text and 72-dpi pixels match authoritative PDF"
+    },
+    {
+      "path": "paper/appendix.pdf",
+      "sha256": "07d898aaaf659bbe1021fbf7e13fd8cf2a42bb464046804c8c6fad25097f61e2",
+      "provenance": "compiled from staged source; all pages text and 72-dpi pixels match authoritative PDF"
+    },
+    {
+      "path": "figures/manuscript figures/main_fig1_ideal_flatband_LL_spectrum.png",
+      "sha256": "815dd420e38fc0e7e4710e44e415282cf05c533cd90ca597d0efbe660ed0ae88",
+      "provenance": "PNG rendered from accepted companion PDF using PyMuPDF at 144 dpi"
+    },
+    {
+      "path": "figures/manuscript figures/main_fig2_normal_anomalous_magnetization_oscillations.png",
+      "sha256": "0d5c3057e2214e00f0dff5b9f7fbfd1e2b343f978b2e5b8a26a9bed5982765d2",
+      "provenance": "PNG rendered from accepted companion PDF using PyMuPDF at 144 dpi"
+    },
+    {
+      "path": "figures/manuscript figures/main_fig3_thermal_damping_local_windows.png",
+      "sha256": "182784dd042aca832658374b64a1991d80329c0daf6d5c50599e25af9853584b",
+      "provenance": "PNG rendered from accepted companion PDF using PyMuPDF at 144 dpi"
+    },
+    {
+      "path": "figures/manuscript figures/main_fig4_effective_mass_normal_anomalous.png",
+      "sha256": "7543c488b625c7bcdb62f4454a0a82de18eef7d5440244b1b5e27b831f84d805",
+      "provenance": "PNG rendered from accepted companion PDF using PyMuPDF at 144 dpi"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD1_lambda1_deltaOmega_M_wide.png",
+      "sha256": "690850a848dab7f0f1ab11b86f054000eeec4bb6f17c7b62254f5e3132b6fb75",
+      "provenance": "PNG rendered from accepted companion PDF using PyMuPDF at 144 dpi"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD2_lambda1_magnetization_fft.png",
+      "sha256": "eb79e0eadc36a4cc8f3dd00603eac0a76d69c7ed347aa5551b8000d5b4ddae2f",
+      "provenance": "PNG rendered from accepted companion PDF using PyMuPDF at 144 dpi"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD3_lambda1_zero_aligned_windows.png",
+      "sha256": "cdb55b981a7ddafd82a756a24d6eeb16de91f973aeb6664b93b9554e8050819c",
+      "provenance": "PNG rendered from accepted companion PDF using PyMuPDF at 144 dpi"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD4_lambda1_window_p1_damping.png",
+      "sha256": "3198d15fc36fd06bff9b5f31af193061e0d812e33853d05002f5cd424cf59e3a",
+      "provenance": "PNG rendered from accepted companion PDF using PyMuPDF at 144 dpi"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD4_lambda1_window_p1_damping_Rnum.png",
+      "sha256": "3198d15fc36fd06bff9b5f31af193061e0d812e33853d05002f5cd424cf59e3a",
+      "provenance": "PNG rendered from accepted companion PDF using PyMuPDF at 144 dpi"
+    },
+    {
+      "path": "figures/appendix_numerics_fresh/appD5_lambda1_effective_mass_summary.png",
+      "sha256": "5af791c5bfde5c65dd52b5ff6f1277d2a719a23a84cabd46e2f201e7623535c8",
+      "provenance": "PNG rendered from accepted companion PDF using PyMuPDF at 144 dpi"
+    },
+    {
+      "path": "figures/spin_counting_diagnostics/electron_mu_and_near_fermi_splitting_comparison.png",
+      "sha256": "dd14f263b0d3691a53b622d8dbc003536f0e0b79c3c83996ac39743dd9221af9",
+      "provenance": "PNG rendered from accepted companion PDF using PyMuPDF at 144 dpi"
+    }
+  ]
+}

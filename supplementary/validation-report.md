@@ -1,75 +1,37 @@
-# APP v1.1.0 Candidate Validation Report
+# APP resubmission candidate validation
 
-Date: 2026-08-05  
-Stage: `next-version-candidate`, local validation  
-Effective repository root: the publication-staging tree  
-Result: **passed**
+Date: 2026-12-14. Stage: full local staging validation. Target: lcxlight/lk-anomalous-landau-levels. Baseline: commit 0e7f6eff4bbfc23ab433ff14954acdca546d38ac (v1.1.0). New tag: not assigned.
 
-## Passed Checks
+Result: **passed for the local candidate, with disclosed nonblocking rendering/environment limits**. No unresolved numerical-data consistency errors were found in the checked artifacts. This is not certification of a public tagged release.
 
-- The current author manuscript sources were synchronized into `paper/`:
-  `manuscript.tex`, `appendix.tex`, `refs.bib`, and current `.bbl` files.
-- The appendix was kept APP-local by redirecting the six staged appendix
-  figure paths to `figures/appendix_numerics_fresh/`.
-- README, `PUBLICATION_METADATA.md`, `AGENTS.md`, and citation examples now
-  agree on the stable repository
-  `https://github.com/lcxlight/lk-anomalous-landau-levels` and release tag
-  `v1.1.0`; `AGENTS.md` records APP package version `1.1.0`.
-- The staged main manuscript rebuilt with `pdflatex` twice, with no undefined
-  citations, undefined references, missing figures, or fatal errors.
-- The staged appendix rebuilt with `pdflatex` twice, with no undefined
-  citations, undefined references, missing figures, or fatal errors.
-- The quick APP reproduction wrapper
-  `supplementary/reproduction/run_reproduction_checks.ps1` passed.
-- Python dependency import check passed.
-- The grouped main-figure wrapper regenerated the main figure PDFs/PNGs under
-  `figures/manuscript figures/`.
-- The retained deeper Wolfram symbolic audit reran and passed 26/26 checks.
-- The new Appendix C.3 effective-mass Wolfram audit reran and passed 17/17
-  checks, including the \(|\rho_{\mathcal S}|\) fixed-density convention.
-- The D.5 quick check again found three plotted \(\rho=-0.15\) anomalous
-  effective-mass rows:
-  `5.9178239719`, `6.7330704219`, and `10.9677073794`.
+## Checked evidence
 
-## v1.1.0 Scientific/Text Updates
+- Author-approved resubmission TeX copied with figure-path substitutions only; exact accepted PDF assets retained. Source/asset hashes are recorded in `reproduction/resubmission-source-manifest.json`.
+- Both candidate papers compiled; 9 main + 17 SM pages match authoritative PDFs in extracted text and 72-dpi raster. No undefined references/citations remain.
+- All 4 main and 7 SM figures regenerated; six production CSVs match byte-for-byte, including all 144 amplitudes and 18 fitted masses. Independent dense-electron recomputation covers 1,800 rows. Both manually typeset SM tables agree at printed precision.
+- Current equation checks pass 11/11; historical Wolfram checks pass 26/26 and 17/17. Eq. D.13 and 169 source-label references checked against current files. Detailed coverage: `reproduction/analytic-audit-current.md`.
+- Main figure wrapper corrected to use the accepted Appendix pipeline consistently. A safe scratch runner and read-only numerical checker are provided; direct low-level generation is explicitly distinguished.
+- README, AGENTS, environment instructions and the complete figure/table map use current artifacts and current figure numbering. Historical symbolic file names are mapped explicitly to current equations.
 
-- Main text now includes the stable APP repository URL in a data and code
-  availability note.
-- Appendix C.3 now makes the fixed-density ensemble point explicit: at fixed
-  \(\mu\), the anomalous bulk mass scales as \(B\), while along the
-  fixed-density trajectory \(\mu_\rho(B)-E_0\propto B\), giving
-  \(m^*_{\mathrm{eff}}\propto 1/B\).
-- Appendix C.3 now writes the active-density counting formulas with
-  \(|\rho_{\mathcal S}|\), making the positivity convention explicit before
-  the detailed sector definition in Appendix D.
+## Packaging and limits
 
-## Issues Needing Changes
+The public candidate excludes correspondence, chat history, environments, caches and build logs. Existing MIT/CC BY 4.0 licenses are retained. No release manifest is required for this local staging validation, and no public APP release certification is claimed. The next tag and any public upload remain a separate authorized step.
 
-Errors: none.  
-Warnings: none blocking. The LaTeX logs retain ordinary overfull/underfull box
-messages and the existing REVTeX float-placement warning, but no unresolved
-references/citations or fatal errors.
+Known nonblocking limits: existing small TeX layout warnings (main 1.20552 pt; SM 0.81572 pt and 1.94418 pt); minor fresh main-Fig.1/2 plotted-curve export differences below 0.021 pt and a separately reported main-Fig.2 font-outline difference of about 0.111 pt; no independent clean installation of the combined dependency environment; symbolic coverage is selected rather than an exhaustive proof. No manuscript changes were made to address these during validation.
 
-## Scope Notes
+## Final checks
 
-- This was a local next-version validation, not a remote publication action.
-- The heavy full Appendix D numerical regeneration was not rerun; retained
-  staged D.4/D.5 CSV evidence and the quick wrapper checks were reused.
-- `APP_PUBLICATION.json` remains absent during staging. It should be created
-  only after a public commit/tag/release exists.
+- The full scientific generation completed with every generator exiting 0; canonical source/data/figure hashes are unchanged. The initial aggregate command exited 1 because its geometry comparator included font outlines in the data-curve tolerance. After separating typography from data geometry, the geometry-only follow-up exited 0. The aggregate evidence is `reproduction/figure-reproduction-check.json`; it preserves both actual command statuses. All 12 checked assets pass numerical/geometry criteria, with typography differences separately disclosed. No source data or canonical figure was changed to make the comparison pass.
+- The fresh reader-agent test passed: it independently read staged CSVs, observed the six masses and ratios, executed 1,350 consistency checks, and traced the Fig. 3 input pipeline. See `paper-agent-test.md`. Its one wording finding about the checker's generated JSON output was clarified.
+- All documented main/SM includegraphics paths and all figure-map generator/artifact pointers resolve. Candidate publication files were scanned for credentials and private filesystem paths, including PDF extracted text/metadata; no matches requiring removal were found. Build logs and caches are excluded by `.gitignore`.
+- The public repository and baseline v1.1.0 tree were accessible through the GitHub connector. No external experimental dataset is required. The frozen public checkout remains unchanged.
+- All 38 protected resubmission TeX/PDF/Markdown/bibliography files retain their original hashes. Word was not modified.
 
-## Public-Release Gate
+## Remaining publication actions
 
-Before remote publication, the author should approve this `v1.1.0` staged
-state and release notes. The release workflow must then publish and verify the
-commit, immutable `v1.1.0` tag, GitHub Release, and `APP_PUBLICATION.json`
-asset.
+No numerical-data blocker remains for preparing the GitHub update. Remote HEAD should be checked again when publishing. Actual push, release/tag selection and any release manifest are separate steps; they were not performed or claimed here. No sandbox deferrals or unresolved private-data findings remain. The disclosed environment-installation limitation is not a claim that a clean setup was tested.
 
-## Canonical Artifact Fingerprints (SHA-256)
 
-- `paper/manuscript.tex`: `FDC4A73C365671C40A3F145598D44EF4AF70539A5ED800AA28D5A8BF14F1D01B`
-- `paper/manuscript.pdf`: `6CD96A97A93D52BB033E4ACC2CAAACA46B92CBE47D4E441D54DE885E3E53C975`
-- `paper/appendix.tex`: `1B839B8022234F261AD1974FD11845E47AB26028722A0E728690B517BE1506A5`
-- `paper/appendix.pdf`: `5D5ED4E04AC0E5F3C4A64442B9762D391784EA6677C24D599A5EC0845BB774AF`
-- `paper/refs.bib`: `FA9B14497D764D0762416B3FB574A022C2D50BEA730A74C899BD4EBF3D404FCE`
-- D.5 CSV: `9378362E9651F712B3583EA953469F1F643F0E6304470BC74706E671773B3AA3`
+## Repository update after validation
+
+The author subsequently authorized uploading the validated repository files. Only README/AGENTS/publication-metadata status text was adjusted for an untagged repository update; scientific sources, data and figure assets are unchanged. The updated documentation was checked for paths and private information before upload. The validation results above describe the pre-upload checks; no new tagged release or release-manifest certification is implied.

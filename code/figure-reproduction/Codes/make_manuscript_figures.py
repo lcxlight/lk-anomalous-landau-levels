@@ -129,9 +129,18 @@ def crop_center(img: np.ndarray, trim_x: float = 0.03, trim_y: float = 0.03) -> 
 
 
 def save_both(fig: plt.Figure, name: str) -> None:
+    if "fig3" in name:
+        for label in fig.axes[1].texts:
+            if label.get_text() == "W0":
+                patch = fig.axes[1].patches[0]
+                label.set_x(patch.get_x() + 0.75 * patch.get_width())
     OUTDIR.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUTDIR / f"{name}.png", bbox_inches="tight")
-    fig.savefig(OUTDIR / f"{name}.pdf", bbox_inches="tight")
+    if "fig3" in name or "fig4" in name:
+        fig.savefig(OUTDIR / f"{name}.pdf", bbox_inches="tight")
+        fig.savefig(OUTDIR / f"{name}.png", bbox_inches="tight")
+    else:
+        fig.savefig(OUTDIR / f"{name}.png", bbox_inches="tight")
+        fig.savefig(OUTDIR / f"{name}.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -181,18 +190,18 @@ def make_fig1() -> None:
         fig.add_subplot(gs[1, :]),
     ]
 
-    # Panel a: ideal flat-band dispersion along M-Gamma-K.
-    p_gamma = np.array([0.0, 0.0])
-    p_k = np.array([0.0, 0.5])
-    p_m = np.array([0.25, np.sqrt(3) / 4.0])
-    k_vecs, tick_indices = generate_path([p_m, p_gamma, p_k], n_points=80)
-    evals = get_eigenvalues(k_vecs[:, 0], k_vecs[:, 1], e0, e1_flat, a, c)
-    axes[0].plot(evals[:, 0], color="#b23a48", lw=2.4, label="flat band")
-    axes[0].plot(evals[:, 1], color="#2364aa", lw=2.4, label="dispersive band")
-    for x_tick in tick_indices:
-        axes[0].axvline(x_tick, color="0.5", lw=0.7, ls="--")
-    axes[0].set_xticks(tick_indices)
-    axes[0].set_xticklabels(["M", r"$\Gamma$", "K"])
+    # Panel a: ideal flat-band dispersion along the cut k_y = 0, |k_x| <= Lambda.
+    # (Resubmission, Referee 2: the continuum model has no lattice high-symmetry
+    # points, so the former M-Gamma-K path is replaced by an explicit momentum cut.
+    # The dispersion depends only on |k|, so any line through k = 0 is equivalent.)
+    lam_cut = 0.5
+    kx_cut = np.linspace(-lam_cut, lam_cut, 161)
+    evals = get_eigenvalues(kx_cut, np.zeros_like(kx_cut), e0, e1_flat, a, c)
+    axes[0].plot(kx_cut, evals[:, 0], color="#b23a48", lw=2.4, label="flat band")
+    axes[0].plot(kx_cut, evals[:, 1], color="#2364aa", lw=2.4, label="dispersive band")
+    axes[0].set_xlim(-lam_cut, lam_cut)
+    axes[0].set_xticks([-lam_cut, 0.0, lam_cut])
+    axes[0].set_xlabel(r"$k_x$ ($\mathrm{nm}^{-1}$)", fontsize=label_size)
     axes[0].set_ylabel("Energy (eV)", fontsize=label_size)
     axes[0].set_ylim(e0 - 0.035, e0 + 0.165)
 
@@ -299,7 +308,7 @@ def make_fig2() -> None:
         mag_full = full_magnetization_fixed_deep(rho, d["b"], float(T_GRID[0]))
         axes[0, col].plot(d["inv_b"][order], mag_full[order], color=color)
         axes[0, col].set_xlabel(r"$1/B$ ($\mathrm{nm}^{2}$)", fontsize=label_size)
-        axes[0, col].set_ylabel(r"$M$ (eV)", fontsize=label_size)
+        axes[0, col].set_ylabel(r"$M$ ($\mathrm{eV}\,e/\hbar$)", fontsize=label_size)
 
         for t_idx, temp in enumerate(T_GRID):
             td = magnetization_data(rho, float(temp))
@@ -311,7 +320,7 @@ def make_fig2() -> None:
             )
         axes[1, col].axhline(0, color="0.45", lw=0.6)
         axes[1, col].set_xlabel(r"$1/B$ ($\mathrm{nm}^{2}$)", fontsize=label_size)
-        axes[1, col].set_ylabel(r"$\widetilde M_{\rm no\,0LL}$ (eV)", fontsize=label_size)
+        axes[1, col].set_ylabel(r"$\widetilde M$ ($\mathrm{eV}\,e/\hbar$)", fontsize=label_size)
 
         mask = d["freq"] <= 0.25
         amp = d["fft"] / np.nanmax(d["fft"][mask])
@@ -338,15 +347,18 @@ def get_low_t_window_traces(rho: float):
 
 
 def get_window_traces_all_t(rho: float):
-    inv_b = np.linspace(10.0, 125.0, 420)
-    b_values = 1.0 / inv_b
+    # Same sampling, background subtraction and saved windows as Appendix D.
+    import make_appendix_figD1_lambda1_deltaOmega_M as response
+    from make_appendix_figD4_lambda1_window_damping import load_windows
+    np.testing.assert_array_equal(T_GRID, response.T_VALUES)
     traces = []
     for temp in T_GRID:
-        _, mag_raw, _, _ = response_for_rho(rho, b_values, float(temp))
-        x, mag_osc = oscillatory_part(inv_b, mag_raw)
-        traces.append((float(temp), x, mag_osc))
-    f_exp, _, _ = expected_frequency(rho)
-    windows = zero_aligned_windows(traces[0][1], traces[0][2], f_exp)
+        result = response.trace_for_density(rho, 1.0 / response.INV_B, float(temp))
+        x, y, _ = response.oscillatory_part(response.INV_B, result["magnetization"])
+        traces.append((float(temp), x, y))
+    metadata = load_windows()
+    windows = [(metadata[(rho,w)]["x_min"], metadata[(rho,w)]["x_max"], w)
+               for w in ("W0", "W1", "W2")]
     return traces, windows
 
 
@@ -392,7 +404,7 @@ def make_fig3() -> None:
             ax.plot([xmax], [ymax], "o", color=WINDOW_COLORS[win], ms=4)
             ax.plot([xmin], [ymin], "v", color=WINDOW_COLORS[win], ms=4)
         ax.set_xlabel(r"$1/B$ ($\mathrm{nm}^{2}$)", fontsize=label_size)
-        ax.set_ylabel(r"$\widetilde M_{\rm no\,0LL}$ (eV)", fontsize=label_size)
+        ax.set_ylabel(r"$\widetilde M$ ($\mathrm{eV}\,e/\hbar$)", fontsize=label_size)
 
         ax2 = axes[1, col]
         windows = sorted({r["window"] for r in amp if abs(as_float(r, "rho") - rho) < 1e-12})
@@ -477,7 +489,7 @@ def make_fig4() -> None:
             ax.text(as_float(row, "Bbar"), as_float(row, "m_eff_fit") + 0.35,
                     row["window"], ha="center", va="bottom", fontsize=14)
     ax.set_xlabel(r"Window-averaged field $\bar B$ ($\mathrm{nm}^{-2}$)", fontsize=label_size)
-    ax.set_ylabel(r"$m_{\rm app}$ ($\mathrm{eV}^{-1}\mathrm{nm}^{-2}$)", fontsize=label_size)
+    ax.set_ylabel(r"$m^{*}_{\mathrm{eff}}$ ($\mathrm{eV}^{-1}\mathrm{nm}^{-2}$)", fontsize=label_size)
     panel_label(ax, "a")
     ax.tick_params(axis="both", which="major", labelsize=tick_size, width=1.1, length=5)
     ax.grid(True, alpha=0.22)

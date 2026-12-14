@@ -1,0 +1,13 @@
+Current C.5: derivative inverse equals negative slope: PASS
+Current C.12: derivative inverse equals positive slope: PASS
+Current C.17: B/Abs[v_up]: PASS
+Current C.18: B/Abs[v_down]: PASS
+Absolute Jacobian and inverse phase square: PASS
+Thermal damping is even in signed slope: PASS
+Thermal kernel normalizes to unity: PASS
+Thermal cosine transform q=-2: PASS
+Thermal cosine transform q=-1/3: PASS
+Thermal cosine transform q=1/3: PASS
+Thermal cosine transform q=2: PASS
+checks=11
+failures=0

@@ -1,74 +1,29 @@
-# Paper-Agent v1.1.0 Candidate Smoke Test
+# Fresh staged-repository reader-agent test
 
-Date: 2026-08-05  
-Mode: real-publication next-version candidate, local reader test  
-Method: local read/check session with the publication-staging tree as the
-effective repository root; parent-working-tree files are not publication
-sources
+Date: 2026-12-14. Result: passed. A fresh agent with no inherited task history was given only this repository root and the test questions. It read staged files only, made no edits, and did not use private parent artifacts or the historical reader-test report. Full simulation reproduction was performed separately.
 
-## Result
+## Questions and observed answers
 
-Passed local smoke validation for the `v1.1.0` candidate. The previous
-independent `v1.0.0` frozen-tree reader test is superseded for this staging
-tree by the updated manuscript/appendix sources and validation report.
+1. **What is authoritative and what is published?** The agent identified `paper/manuscript.tex`, `paper/appendix.tex`, their PDFs and referenced artifacts as scientific authority, and `code/figure-reproduction/README.md` as the reproduction map. It correctly described this as a local resubmission candidate based on 0e7f6ef, with no new tag or verified release claim.
+2. **What do the staged data actually say?** It executed the actual staged checker's `verify()` function with bytecode disabled, then independently read the D5 CSV. The check returned `passed`, with 1,350 cross-file relations, both SM tables, and six main-text masses verified. The invocation below avoids even the normal generated JSON report:
 
-## Representative Questions and Checked Answers
+```console
+python -B -c "import runpy,json; ns=runpy.run_path('code/figure-reproduction/verify_data.py'); print(json.dumps(ns['verify'](),indent=2))"
+```
 
-### 1. What is the paper and what is ground truth?
-
-The paper is *Lifshitz--Kosevich Theory of Anomalous Landau Levels in
-Topological Flat Bands* by Chao-Xing Liu. `paper/manuscript.tex`,
-`paper/appendix.tex`, staged code/data, and shipped figures are primary ground
-truth; supplementary reproduction reports and audits are secondary context.
-
-### 2. What changed in v1.1.0?
-
-The current manuscript and appendix were synchronized into the APP staging
-tree. The main text now includes the stable APP repository URL. Appendix C.3
-clarifies the fixed-\(\mu\) versus fixed-density interpretation of the
-anomalous effective mass and uses \(|\rho_{\mathcal S}|\) in the local
-fixed-density counting argument.
-
-### 3. What scientific distinction should a reader retain?
-
-Landau-level counting fixes the oscillation frequency and period, whereas the
-local Fermi-level LL spacing controls the LK thermal-damping scale and apparent
-effective mass. In the anomalous weak-field regime, the spacing is tied to the
-quantum metric and gives `m_eff ~ 1/(B tr g)` along the fixed-density
-trajectory.
-
-### 4. What does the primary staged D.5 numerical evidence show?
-
-Direct inspection of
-`figures/appendix_numerics_fresh/appD5_lambda1_effective_mass_summary.csv`
-gives:
-
-| Window | Normal, `rho=+0.01` | Anomalous, `rho=-0.15` | Ratio |
+| Window | Normal mass, rho=+0.010 | Anomalous mass, rho=-0.150 | Ratio |
 |---|---:|---:|---:|
-| W0 | 0.6258952435 | 5.9178239719 | 9.454975 |
-| W1 | 0.7876785131 | 6.7330704219 | 8.547993 |
-| W2 | 0.9575885300 | 10.9677073794 | 11.453466 |
+| W0 | 0.6258952434575867 | 5.917823971903094 | 9.454975147616873 |
+| W1 | 0.7876785130570491 | 6.733070421879670 | 8.547993007639674 |
+| W2 | 0.9575885299966331 | 10.967707379354534 | 11.453465696161896 |
 
-The quick APP reproduction wrapper executed successfully and reported the
-three plotted anomalous \(\rho=-0.15\) rows.
+Mass units: eV^-1 nm^-2. All six representative rows have `plotted=True`. The two intentionally excluded W2 rows, rho=-0.020 and -0.140, are correctly omitted from the printed SM mass table.
 
-### 5. How are the equations checked?
+3. **How is main Fig. 3 internally consistent?** The agent inspected `get_window_traces_all_t`: it uses D1's 900-point inverse-field grid (10 to 100), eight sampled thermal energies (0.0002 to 0.004 eV), exact active-sector chemical-potential solution, zero-mode removal from plotted magnetization, and the same background subtraction as D4. Saved D3 endpoints are loaded through D4. Lower markers read the D4 amplitudes; curves read the D5 masses propagated from D4 fits. Fig. 4 reads the same D5 CSV. It verified that the old differently sampled helper is not called by current Fig. 3.
+4. **How can a reader reproduce safely?** It identified `python code/figure-reproduction/run_reproduction.py --main` for main figures using accepted CSVs and the same command without `--main` for the full regenerated chain. `--pdf-python PATH` supports a separate PyMuPDF interpreter. Runs should be sequential because they share the scratch directory.
 
-The retained deeper Wolfram audit reports 26/26 checks passed. The new
-Appendix C.3 effective-mass audit reports 17/17 checks passed, including the
-\(|\rho_{\mathcal S}|\) counting convention, the fixed-density
-\(\mu_\rho(B)-E_0\propto B\) scaling, and the contrast with the fixed-\(\mu\)
-linear-in-\(B\) mass.
+## Findings and disposition
 
-### 6. What remains before public release?
+No scientific-data blocker was found. The reader identified one wording issue: the checker was called read-only although its CLI writes `generated/data_check.json`. Documentation now explicitly says accepted inputs are unchanged and identifies that generated report. Historical low-level script docstrings use old D3/D4/D5 figure identifiers; the authoritative map explicitly supplies current figure numbering. A clean combined dependency installation remains untested and is disclosed. The reader confirmed PyMuPDF version 2.1 in the available PDF interpreter.
 
-The remaining gate is author approval of this `v1.1.0` staged state and release
-notes, followed by publication and verification of the commit, immutable
-`v1.1.0` tag, GitHub Release, and `APP_PUBLICATION.json` manifest.
-
-## Privacy and Path Check
-
-A full release-file privacy scan was not rerun in this local pass. The
-release-package sources should continue to avoid absolute user-directory paths;
-generated logs from local builds are not part of the intended publication
-source set.
+This test verifies reader usability and observed cached results. It does not replace the independent full numerical rerun or claim exhaustive analytical correctness.

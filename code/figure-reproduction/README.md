@@ -1,127 +1,64 @@
-# Figure and Table Reproduction
+# Figure and table reproduction
 
-Run commands from the publication repository root. The Python scripts write
-directly to the canonical staged artifact paths under `figures/`.
+Run from the repository root using the environment in `environment/README.md`.
 
-## Environment
-
-Create the pinned environment described in `environment/README.md`, then use
-`.\.venv\Scripts\python.exe` as the runner prefix on Windows.
-
-## Main-figure grouped wrapper
-
-```powershell
-.\.venv\Scripts\python.exe code\figure-reproduction\Codes\make_manuscript_figures.py
+```console
+python code/figure-reproduction/verify_data.py
+python code/figure-reproduction/run_reproduction.py
 ```
 
-`make_manuscript_figures.py` is an intentional grouped wrapper for main Figs.
-1--4. It reads the accepted Appendix D.4/D.5 CSVs directly from
-`figures/appendix_numerics_fresh/` and writes all PDF/PNG outputs to
-`figures/manuscript figures/`.
+`verify_data.py` reads the accepted CSVs and TeX tables without changing them; it writes only `code/figure-reproduction/generated/data_check.json`.
+`run_reproduction.py` runs a copied pipeline under `code/figure-reproduction/generated/repo/`, compares new outputs with the accepted artifacts, and checks that canonical file hashes are unchanged. Use `--main` or `--appendix` for a partial run. PDF comparison requires PyMuPDF; `--pdf-python PATH` can select a separate interpreter that has it. Results are written to `code/figure-reproduction/generated/reproduction_check.json`.
 
-| Figure/Table | Paper artifact | Script | Inputs | Generated output | Status | Notes |
-|---|---|---|---|---|---|---|
-| Main Fig. 1 | `figures/manuscript figures/main_fig1_ideal_flatband_LL_spectrum.pdf` | `code/figure-reproduction/Codes/make_manuscript_figures.py` | `code/figure-reproduction/Codes/ideal_flatband_model.py` | same PDF plus PNG | `reproduced` | Included in the grouped main-figure wrapper. |
-| Main Fig. 2 | `figures/manuscript figures/main_fig2_normal_anomalous_magnetization_oscillations.pdf` | `code/figure-reproduction/Codes/make_manuscript_figures.py` | staged model/response modules under `code/figure-reproduction/Codes/` | same PDF plus PNG | `reproduced` | Included in the grouped main-figure wrapper. |
-| Main Fig. 3 | `figures/manuscript figures/main_fig3_thermal_damping_local_windows.pdf` | `code/figure-reproduction/Codes/make_manuscript_figures.py` | `figures/appendix_numerics_fresh/appD4_lambda1_window_p1_damping.csv` | same PDF plus PNG | `reproduced` | Uses current D.4 production data directly. |
-| Main Fig. 4 | `figures/manuscript figures/main_fig4_effective_mass_normal_anomalous.pdf` | `code/figure-reproduction/Codes/make_manuscript_figures.py` | `figures/appendix_numerics_fresh/appD5_lambda1_effective_mass_summary.csv` | same PDF plus PNG | `reproduced` | Uses current D.5 production data directly. |
+The scripts in `Codes/` are low-level generators. Run them through the safe runner: direct invocation can replace accepted artifacts. Script names retain their original D1-D5 identifiers; these are not the current figure numbers. The main script is an intentional grouped wrapper for main Figs. 1-4.
 
-## Appendix figures and tables
+## Complete artifact map
 
-These commands write to the exact public artifact directories shown below:
+All generator filenames below are relative to `code/figure-reproduction/Codes/`. Numerical artifacts are under `figures/appendix_numerics_fresh/`, main figures under `figures/manuscript figures/`, and the splitting diagnostic under `figures/spin_counting_diagnostics/`.
 
-```powershell
-.\.venv\Scripts\python.exe code\figure-reproduction\Codes\slide12_gap_b2_scaling.py
-.\.venv\Scripts\python.exe code\figure-reproduction\Codes\make_appendix_figD1_lambda1_deltaOmega_M.py
-.\.venv\Scripts\python.exe code\figure-reproduction\Codes\make_appendix_figD2_lambda1_magnetization_fft.py
-.\.venv\Scripts\python.exe code\figure-reproduction\Codes\make_appendix_figD3_lambda1_zero_aligned_windows.py
-.\.venv\Scripts\python.exe code\figure-reproduction\Codes\make_appendix_figD4_lambda1_window_damping.py
-.\.venv\Scripts\python.exe code\figure-reproduction\Codes\make_appendix_figD5_lambda1_effective_mass.py
-.\.venv\Scripts\python.exe code\figure-reproduction\Codes\make_electron_mu_splitting_comparison.py
+| Paper item | Generator | Canonical artifact | Status |
+|---|---|---|---|
+| Main Fig. 1 | `make_manuscript_figures.py` | `main_fig1_ideal_flatband_LL_spectrum.pdf` | reproduced |
+| Main Fig. 2 | `make_manuscript_figures.py` | `main_fig2_normal_anomalous_magnetization_oscillations.pdf` | reproduced |
+| Main Fig. 3 | `make_manuscript_figures.py` | `main_fig3_thermal_damping_local_windows.pdf` | reproduced |
+| Main Fig. 4 | `make_manuscript_figures.py` | `main_fig4_effective_mass_normal_anomalous.pdf` | reproduced |
+| SM Fig. B.1 | `slide12_gap_b2_scaling.py` | `slide12_gap_b2_scaling.png` | reproduced |
+| SM Fig. D.1 | `make_appendix_figD1_lambda1_deltaOmega_M.py` | `appD1_lambda1_deltaOmega_M_wide.pdf` | reproduced |
+| SM Fig. D.2 | `make_appendix_figD2_lambda1_magnetization_fft.py` | `appD2_lambda1_magnetization_fft.pdf` | reproduced |
+| SM Fig. D.3 | `make_electron_mu_splitting_comparison.py` | `electron_mu_and_near_fermi_splitting_comparison.pdf` | reproduced |
+| SM Fig. D.4 | `make_appendix_figD3_lambda1_zero_aligned_windows.py` | `appD3_lambda1_zero_aligned_windows.pdf` | reproduced |
+| SM Table I, local periods | `make_appendix_figD3_lambda1_zero_aligned_windows.py` | `appD3_lambda1_zero_aligned_windows.csv` | manual-only |
+| SM Fig. D.5 | `make_appendix_figD4_lambda1_window_damping.py` | `appD4_lambda1_window_p1_damping_Rnum.pdf` | reproduced |
+| SM Table II, fitted masses | `make_appendix_figD5_lambda1_effective_mass.py` | `appD5_lambda1_effective_mass_summary.csv` | manual-only |
+| SM Fig. D.6 | `make_appendix_figD5_lambda1_effective_mass.py` | `appD5_lambda1_effective_mass_summary.pdf` | reproduced |
+
+The tables are manually typeset in `paper/appendix.tex`; `verify_data.py` checks every displayed numerical entry and both intentional omissions against the regenerated source CSVs. Their status refers to typesetting, not an absence of numerical checks.
+
+The D1 response pipeline supplies exact LL thermodynamics. D2 transforms those traces; D3 selects the windows; D4 extracts 144 harmonic amplitudes and 18 fits; D5 converts the fits into 18 masses. Two unreliable W2 cases are retained as CSV rows but excluded from plots and the printed table. Main Fig. 3 uses exactly this field grid, background subtraction, saved windows and damping fits. Main Fig. 4 reads the same D5 mass CSV. The electron diagnostic uses the included 1800-row dense CSV; its values were independently recomputed during validation.
+
+## Quick numerical claim checks
+
+The single checker entry point (accepted inputs are read-only) is:
+
+```console
+python code/figure-reproduction/verify_data.py
 ```
 
-| Figure/Table | Paper artifact | Script | Inputs | Generated output | Status | Notes |
-|---|---|---|---|---|---|---|
-| App. Fig. B.1 | `figures/appendix_numerics_fresh/slide12_gap_b2_scaling.png` | `code/figure-reproduction/Codes/slide12_gap_b2_scaling.py` | model and analytical-gap modules in the same `Codes/` directory | same PNG | `reproduced` | Low-field slopes and asymptotic ratios were checked in the reproduction report. |
-| App. Fig. D.1 | `figures/appendix_numerics_fresh/appD1_lambda1_deltaOmega_M_wide.pdf` | `code/figure-reproduction/Codes/make_appendix_figD1_lambda1_deltaOmega_M.py` | fixed-density model/response modules | PDF, PNG, and `appD1_lambda1_deltaOmega_M_wide_metrics.csv` | `reproduced` | Exact LL-sum thermodynamic traces. |
-| App. Fig. D.2 | `figures/appendix_numerics_fresh/appD2_lambda1_magnetization_fft.pdf` | `code/figure-reproduction/Codes/make_appendix_figD2_lambda1_magnetization_fft.py` | D.1 response pipeline | PDF, PNG, and `appD2_lambda1_magnetization_fft_peaks.csv` | `reproduced` | FFT peak CSV is the direct counting-frequency evidence. |
-| Electron LL diagnostic | `figures/spin_counting_diagnostics/electron_mu_and_near_fermi_splitting_comparison.pdf` | `code/figure-reproduction/Codes/make_electron_mu_splitting_comparison.py` | staged dense nearest-Fermi CSV and fixed-density solver | same PDF plus PNG | `reproduced` | Supports, without uniquely proving, the spin-degenerate-like interpretation. |
-| App. Fig. D.3 | `figures/appendix_numerics_fresh/appD3_lambda1_zero_aligned_windows.pdf` | `code/figure-reproduction/Codes/make_appendix_figD3_lambda1_zero_aligned_windows.py` | D.1 response pipeline | PDF, PNG, and `appD3_lambda1_zero_aligned_windows.csv` | `reproduced` | Defines W0--W2. |
-| Table `tab:local-window-periods` | rendered in `paper/appendix.pdf` | `code/figure-reproduction/Codes/make_appendix_figD3_lambda1_zero_aligned_windows.py` | `figures/appendix_numerics_fresh/appD3_lambda1_zero_aligned_windows.csv` | manually typeset rows in `paper/appendix.tex` | `manual-only` | Script generates the source CSV; the compact table is manually transcribed and was cross-checked against it. |
-| App. Fig. D.4 | `figures/appendix_numerics_fresh/appD4_lambda1_window_p1_damping_Rnum.pdf` | `code/figure-reproduction/Codes/make_appendix_figD4_lambda1_window_damping.py` | D.3 window CSV and response pipeline | PDF/PNG damping figures plus damping and fit-summary CSVs | `reproduced` | W2 for two unreliable hole cases is intentionally omitted. |
-| Table `tab:window-meff-fit-summary` | rendered in `paper/appendix.pdf` | `code/figure-reproduction/Codes/make_appendix_figD5_lambda1_effective_mass.py` | `figures/appendix_numerics_fresh/appD5_lambda1_effective_mass_summary.csv` | manually typeset rows in `paper/appendix.tex` | `manual-only` | Script generates the source CSV; the table is manually transcribed and was cross-checked against it. |
-| App. Fig. D.5 | `figures/appendix_numerics_fresh/appD5_lambda1_effective_mass_summary.pdf` | `code/figure-reproduction/Codes/make_appendix_figD5_lambda1_effective_mass.py` | `figures/appendix_numerics_fresh/appD4_lambda1_window_p1_fit_summary.csv` | same PDF plus PNG and effective-mass CSV | `reproduced` | Direct source of the reported fitted masses. |
+It checks 1,350 cross-file relations, the six quoted main-text masses, and SM Tables I-II. For main Fig. 4, the observed normal masses in W0/W1/W2 are 0.625895, 0.787679, 0.957589; anomalous masses are 5.917824, 6.733070, 10.967707, in eV^-1 nm^-2. The paired ratios are approximately 9.45, 8.55 and 11.45. This is direct evidence from the accepted production CSV, independently regenerated by the full runner.
 
-The Appendix D chain is materially heavier than the grouped main-figure
-wrapper. On Windows, use a short local checkout if a deeply synchronized path
-causes filesystem placeholder or path-length failures.
+For main Fig. 2 / SM Fig. D.2, inspect `appD2_lambda1_magnetization_fft_peaks.csv`: reference counting frequencies include 0.1256637061, 0.0628318531, 0.1203540570 and 0.0575222039. Finite-window FFT peaks need not equal the reference exactly; the electron low-frequency feature is discussed in the SM.
 
-## Quick claim checks
+## Analytical checks and paper builds
 
-### 1. Paper builds
-
-Paper anchors: all main and appendix figures/tables. Evidence level: locally
-reproduced on the tested platform.
-
-```powershell
-cd paper
-latexmk -pdf manuscript.tex
-latexmk -pdf appendix.tex
+```console
+python supplementary/reproduction/check_current_count_refs.py
+wolframscript -file supplementary/reproduction/check_current_resubmission_signs.wls
 ```
 
-Expected signature: both builds complete without undefined references or
-citations.
+These commands check Eq. (D.13) against production masks and density constraints, source labels, and 11 current-sign/LK identities. They write their own check results only. See `supplementary/reproduction/analytic-audit-current.md` for exact coverage and historical 26+17-check mappings.
 
-### 2. Representative effective-mass enhancement
+Build from `paper/` with `latexmk -pdf manuscript.tex`, `latexmk -pdf appendix.tex`, then `latexmk -pdf manuscript.tex` again to resolve cross-document references. These commands intentionally build the candidate paper PDFs beside their sources.
 
-Paper anchors: main Fig. 4 and Appendix Fig. D.5/Table
-`tab:window-meff-fit-summary`. Direct artifact:
-`figures/appendix_numerics_fresh/appD5_lambda1_effective_mass_summary.csv`.
+## Evidence and limits
 
-```powershell
-$rows = Import-Csv 'figures/appendix_numerics_fresh/appD5_lambda1_effective_mass_summary.csv' |
-  Where-Object { $_.rho -in @('0.01','-0.15') -and $_.plotted -eq 'True' }
-$rows | Sort-Object rho,window | Select-Object rho,window,m_eff_fit,branch_theory
-foreach ($window in @('W0','W1','W2')) {
-  $normal = $rows | Where-Object { $_.rho -eq '0.01' -and $_.window -eq $window }
-  $anomalous = $rows | Where-Object { $_.rho -eq '-0.15' -and $_.window -eq $window }
-  [pscustomobject]@{
-    window = $window
-    normal = [double]$normal.m_eff_fit
-    anomalous = [double]$anomalous.m_eff_fit
-    ratio = [double]$anomalous.m_eff_fit / [double]$normal.m_eff_fit
-  }
-}
-```
-
-Expected fitted masses: normal `0.625895`, `0.787679`, `0.957589`; anomalous
-`5.917824`, `6.733070`, `10.967707`. Paired ratios are approximately `9.45`,
-`8.55`, and `11.45`. Evidence level: direct staged production CSV.
-
-### 3. Active-density FFT frequencies
-
-Paper anchors: main Fig. 2 and Appendix Fig. D.2. Direct artifact:
-`figures/appendix_numerics_fresh/appD2_lambda1_magnetization_fft_peaks.csv`.
-
-```powershell
-Import-Csv 'figures/appendix_numerics_fresh/appD2_lambda1_magnetization_fft_peaks.csv' |
-  Select-Object rho,frequency_expected,deltaOmega_frequency_peak,M_no0LL_frequency_peak
-```
-
-Expected counting-frequency entries include `0.1256637061`, `0.0628318531`,
-`0.1203540570`, and `0.0575222039`. Evidence level: direct staged production
-CSV; finite-window peak positions need not equal the reference value exactly.
-
-### 4. Symbolic derivation audit
-
-Paper anchors: displayed LL-spacing, effective-mass, LK-prefactor, and
-fixed-density derivative equations. Direct artifacts:
-`supplementary/reproduction/deeper-equation-audit.md` and
-`supplementary/reproduction/deeper-equation-audit-wolfram.out`.
-
-```powershell
-rg -n "checks=26|failures=0|PASS" supplementary/reproduction/deeper-equation-audit-wolfram.out
-```
-
-Expected signature: `checks=26`, `failures=0`, and 26 `PASS` entries. Evidence
-level: locally reproduced Wolfram audit.
+See `supplementary/reproduction/reproduction-report.md` and `supplementary/validation-report.md`. The accepted PDF assets are retained exactly. Fresh main Fig. 3/4 colored curves match exactly; main Fig. 1/2 plotted-curve differences are below 0.021 pt from export geometry. Main Fig. 2 has a separately reported filled-black glyph-outline difference of about 0.111 pt, with identical extracted text. All six production CSVs match byte-for-byte. PDF metadata and PNG rendering can differ by environment. This checks the supplied model and sampling, not all parameter regimes or strict LK applicability at every displayed temperature.

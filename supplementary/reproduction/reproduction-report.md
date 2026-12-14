@@ -1,74 +1,34 @@
-# Staged Reproduction Report
+# Resubmission reproduction report
 
-Initial reproduction: 2026-07-03 to 2026-07-17  
-Staging-path refresh: 2026-08-05  
-Effective repository root: the publication-staging tree
+Date: 2026-12-14. Scope: local candidate for a later update of lcxlight/lk-anomalous-landau-levels, based on public commit `0e7f6eff4bbfc23ab433ff14954acdca546d38ac`. No new release tag is assigned. No push or release was performed.
 
-This report records the reproduction evidence retained in the public APP
-candidate. The paper, staged code, and staged data remain ground truth; this
-report is secondary validation context.
+## Authority and migration
 
-## Canonical sources and entry points
+The author-approved resubmission main text, Supplemental Material and embedded figure assets are authoritative. The copied TeX changes only figure paths to repository-relative locations; equations, prose and revision colors are preserved. Accepted PDF figure assets are byte-identical to the resubmission. PNG companions are rendered from those PDFs to avoid retaining stale alternate exports. Source and data hashes are recorded in `resubmission-source-manifest.json`.
 
-- main source and PDF: `paper/manuscript.tex`, `paper/manuscript.pdf`;
-- appendix source and PDF: `paper/appendix.tex`, `paper/appendix.pdf`;
-- bibliography: `paper/refs.bib`;
-- figure map and commands: `code/figure-reproduction/README.md`;
-- pinned Python environment: `environment/requirements.txt`;
-- staging-root quick wrapper: `supplementary/reproduction/run_reproduction_checks.ps1`.
+The existing numerical CSVs were retained unchanged. The main wrapper now uses the same field sampling, background subtraction, saved windows and p=1 fits as the SM pipeline for every panel of main Fig. 3. Main Fig. 4 uses the accepted mass CSV and the current mass label. Main Fig. 1 uses the revised kx range and tick locations; main Fig. 2 uses the submitted magnetization labels. Numerical model and response routines are unchanged.
 
-## Reproduction results
+## Numerical reproduction
 
-| Scope | Status | Evidence |
-|---|---|---|
-| Main Figs. 1--4 grouped wrapper | `reproduced` | Regenerated PDFs/PNGs under `figures/manuscript figures/`. The wrapper reads current D.4/D.5 CSVs directly. |
-| Appendix Fig. B.1 | `reproduced` | `figures/appendix_numerics_fresh/slide12_gap_b2_scaling.png`; low-field slopes are near 2 and asymptotic ratios range from about 0.976 to 0.999. |
-| Appendix Figs. D.1--D.5 | `reproduced` | Figures and figure-level CSVs under `figures/appendix_numerics_fresh/`; regenerated CSVs matched the retained production files. |
-| Electron nearest-Fermi LL diagnostic | `reproduced` | Figure and CSV evidence under `figures/spin_counting_diagnostics/`. |
-| Appendix local-window and fitted-mass tables | `manual-only` | Rows are manually typeset in `paper/appendix.tex` and were cross-checked against the staged D.3 and D.5 CSVs. |
-| Main and appendix LaTeX builds | `reproduced` | Both staged PDFs built without undefined references, undefined citations, missing figures, or fatal errors. |
-| Deeper symbolic equation audit | `reproduced` | `supplementary/reproduction/deeper-equation-audit-wolfram.out` reports 26/26 checks passed. |
-| Appendix C.3 effective-mass audit | `reproduced` | `supplementary/reproduction/check_appendix_C3_effective_mass.out` reports 17/17 checks passed. |
+- All four main figures and all seven SM figures were regenerated in an isolated copied tree.
+- Six production CSVs: 252 rows and 3,552 numeric cells; regenerated CSVs are byte-identical to accepted files.
+- These include 48 thermodynamic summaries, six FFT rows, 18 windows, 144 amplitudes, 18 fit rows and 18 effective masses.
+- The 1,800-row dense electron diagnostic was independently recomputed. Its values match the accepted CSV. Maximum fixed-density residual: 8.8583e-11 nm^-2.
+- All printed SM table entries agree at their displayed precision: 36 window endpoints, six periods, six span ratios, 16 masses and two intentional omissions.
+- `verify_data.py` also checks 1,350 cross-file relations and the six main-text representative masses.
+- Main Fig. 3/4 colored curve geometry matches exactly. Main Fig. 1/2 maximum symmetric polyline discrepancy is below 0.021/0.0012 pt, with identical text. These bounds describe plotted colored curves. A filled black font-glyph outline in main Fig. 2 differs by about 0.111 pt although extracted text is identical; this is reported separately as typography, and the accepted PDF is retained. This is export geometry, not changed numerical data. Comparing vertices by index alone is inappropriate because Matplotlib can simplify nearly collinear segments differently.
+- SM B.1 PNG is byte-identical; all SM D figure PDF text and vector drawing records match the accepted assets.
 
-## Primary numerical evidence
+Checks that preserve accepted inputs and safe regeneration commands are in `../../code/figure-reproduction/README.md`. The full runner records execution status, comparisons and canonical hash preservation under its ignored generated directory. The public aggregate evidence is `figure-reproduction-check.json`. All scientific generators exited 0. The full driver initially exited 1 because font outlines were included in data-curve tolerance; a geometry-only follow-up exited 0 after typography was separately reported. The JSON records both actual statuses and the unchanged canonical hashes. Numerical generators were not rerun solely for that comparator correction.
 
-For the representative normal density `rho=+0.01`, the D.5 fitted masses are
-`0.6258952435`, `0.7876785131`, and `0.9575885300`. For the representative
-anomalous density `rho=-0.15`, they are `5.9178239719`, `6.7330704219`, and
-`10.9677073794`. The paired ratios are approximately `9.45`, `8.55`, and
-`11.45`, consistent with the manuscript's approximately-one-order-of-magnitude
-comparison.
+## Equations and PDFs
 
-The D.2 FFT CSV contains the active-density counting references
-`0.1256637061`, `0.0628318531`, `0.1203540570`, and `0.0575222039`. Measured
-finite-window peaks may be offset from the reference values; the paper's claim
-is that the observed peaks agree with or are consistent with the counting
-frequency at the resolution of the displayed analysis.
+Historical Wolfram checks passed 26/26 and 17/17; current sign, absolute-value and LK checks passed 11/11. Eq. (D.13)'s zero-mode-inclusive electron LL set matches production code across 900 fields and its density constraints across 14,400 field/temperature/density cases. All 169 source-label references resolve. See `analytic-audit-current.md` for scope and historical equation mapping.
 
-## Tested environment
+The candidate main text (9 pages) and SM (17 pages) compiled successfully. All 26 pages have identical extracted text and identical 72-dpi rendered pixels to the authoritative PDFs. Contact sheets were inspected. Final logs contain no undefined citations/references. Small pre-existing layout warnings remain: main overfull box 1.20552 pt; SM overfull box 0.81572 pt and float height excess 1.94418 pt. The corresponding rendered pages show no new clipping. Per-page comparison: `paper-build-comparison.json`.
 
-The retained reproduction evidence was produced on Windows with Python 3.12.7,
-NumPy 1.26.4, SciPy 1.13.1, Matplotlib 3.9.2, MiKTeX 25.12, latexmk 4.88, and
-WolframScript 1.13.0. Exact setup and runner commands are in
-`environment/README.md`.
+## Limits
 
-## Scope and limitations
+This validates the supplied calculations, data links and selected analytical identities, not every possible parameter regime or every scientific claim. High-temperature fit limitations remain as stated in the paper. PDF metadata/PNG bytes may depend on export software. Wolfram and TeX are additional requirements for those reruns; figure reproduction requires the pinned scientific Python dependencies. A fresh combined environment installation was not tested; the recorded run used a scientific Python environment plus a separate PyMuPDF interpreter.
 
-- Full Appendix D regeneration is more expensive than the main-figure wrapper
-  and can be path-sensitive on deeply synchronized Windows checkouts.
-- The paper uses cached, staged production CSVs for lightweight reader checks;
-  those checks are direct numerical audits but not substitutes for every heavy
-  end-to-end rerun.
-- Chat/session history, exploratory sweeps, backups, abandoned drafts, caches,
-  and parent working-repository history are excluded by author request.
-- The manuscript now contains the stable APP repository URL in its data and
-  code availability note. Version-specific release URLs are carried by the
-  repository metadata and citation.
-
-## Release metadata status
-
-The intended target is
-`https://github.com/lcxlight/lk-anomalous-landau-levels` at tag `v1.1.0`.
-The author approved MIT for code and CC BY 4.0 for all non-code publication
-content on 2026-07-18. Final full validation, author freeze approval, and the
-verified release manifest remain required before publication.
+Referee correspondence, Word reply, chat/session logs and private working paths are excluded. Publication approval, tag selection and release-manifest generation belong to a later publication step.

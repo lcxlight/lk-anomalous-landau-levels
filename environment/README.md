@@ -1,48 +1,24 @@
 # Environment
 
-## Tested platform
+Validated on Windows using Python 3.12.7, NumPy 1.26.4, SciPy 1.13.1, Matplotlib 3.9.2. Core versions remain pinned in `environment/requirements.txt`. PDF comparison uses PyMuPDF; the separate audit environment used Python 3.14 with PyMuPDF 2.1. TeX builds used MiKTeX/pdfTeX and latexmk 4.88. Wolfram Language is optional for figure reproduction but required for symbolic reruns.
 
-The July 2026 release candidate was tested on Windows 11 with:
-
-- Python 3.12.7;
-- NumPy 1.26.4;
-- SciPy 1.13.1;
-- Matplotlib 3.9.2;
-- MiKTeX 25.12 / pdfTeX 4.23;
-- latexmk 4.88;
-- WolframScript 1.13.0 for the supplementary symbolic audit.
-
-The canonical Python dependency specification is `environment/requirements.txt`.
-
-## Setup from the repository root
-
-```powershell
+```console
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r environment\requirements.txt
+.venv\Scripts\python -m pip install -r environment/validation-requirements.txt
+.venv\Scripts\python code/figure-reproduction/verify_data.py
+.venv\Scripts\python code/figure-reproduction/run_reproduction.py
 ```
 
-Use `.\.venv\Scripts\python.exe` as the Python runner prefix in a newly
-created environment. Installed environments and caches are excluded by
-`.gitignore`.
+From `paper/`, build in this order because the two documents cross-reference each other:
 
-## Checks and builds
-
-```powershell
-.\.venv\Scripts\python.exe -c "import numpy, scipy, matplotlib; print('dependencies available')"
-.\.venv\Scripts\python.exe code\figure-reproduction\Codes\make_manuscript_figures.py
-
-cd paper
-latexmk -pdf manuscript.tex
-latexmk -pdf appendix.tex
+```console
+latexmk -pdf -synctex=1 -interaction=nonstopmode -halt-on-error manuscript.tex
+latexmk -pdf -synctex=1 -interaction=nonstopmode -halt-on-error appendix.tex
+latexmk -pdf -synctex=1 -interaction=nonstopmode -halt-on-error manuscript.tex
 ```
 
-The Python dependency import and main-figure wrapper passed with the tested
-versions above. Both paper builds passed. WolframScript is optional for reading
-and reproducing the Python figures, but is required to rerun the supplementary
-symbolic audit. Wolfram Language installation and licensing are managed outside
-this repository.
+PDFs stay beside their sources. A first build can report missing external labels until both auxiliary files exist; the final build must have no undefined labels. Known small layout warnings are reported in the validation record. Do not treat a successful build alone as validation of numerical data.
 
-Some full Appendix D reruns are path-sensitive on Windows. Use a short local
-checkout if the repository is otherwise nested under a deeply synchronized
-directory.
+The safe runner writes below `code/figure-reproduction/generated/`. On Windows, prefer a short checkout path; a path near the platform limit may affect auxiliary instrumentation. Keep environments and caches out of the public repository.
+
+For an existing numerical environment without PyMuPDF, install only the core requirements there and use `run_reproduction.py --pdf-python PATH` to select an interpreter with PyMuPDF. This split-interpreter arrangement was tested; installing the combined requirements into a newly created environment was not independently tested.

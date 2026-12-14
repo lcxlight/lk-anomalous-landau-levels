@@ -24,3 +24,5 @@ figures/default_a1.115_c0.215_E0_0.0849_Lambda_2.0/
 figures/default_a1.115_c0.215_E0_0.0849_Lambda_1.0/appendix_numerics/
 figures/default_a1.115_c0.215_E0_0.0849_Lambda_2.0/slide12_gap_b2_scaling/
 figures/spin_counting_diagnostics/electron_LL_near_fermi_summary_dense_rho_p001_p002.csv
+
+!supplementary/reproduction/check_current_resubmission_signs.out

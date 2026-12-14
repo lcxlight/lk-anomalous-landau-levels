@@ -1,21 +1,12 @@
-# Publication Metadata
+# Publication metadata
 
-Mode: real-publication release candidate
+Status: author-approved resubmission repository update; no new tagged release.
+Public target: https://github.com/lcxlight/lk-anomalous-landau-levels
+Public baseline: v1.1.0, commit 0e7f6eff4bbfc23ab433ff14954acdca546d38ac.
+Next release tag/version: not assigned.
+Author: Chao-Xing Liu.
+Primary sources: paper/manuscript.tex and paper/appendix.tex.
+License: existing MIT (code), CC BY 4.0 (non-code content).
+Chat/session history and referee correspondence: excluded.
 
-Title: Lifshitz--Kosevich Theory of Anomalous Landau Levels in Topological Flat Bands  
-Authors: Chao-Xing Liu  
-Public repository: https://github.com/lcxlight/lk-anomalous-landau-levels  
-Release tag: v1.1.0  
-License: MIT for code; CC BY 4.0 for all non-code publication content  
-Primary manuscript source: `paper/manuscript.tex`  
-Appendix source: `paper/appendix.tex`  
-Chat/session history: excluded
-
-## Notes
-
-This is the intended next-version APP release target after the July 2026
-`v1.0.0` staging candidate. The `v1.1.0` candidate incorporates the current
-manuscript and appendix sources, including the APP repository availability note
-in the main text and the fixed-density effective-mass clarification in Appendix
-C.3. The author approved the component-specific licensing terms on 2026-07-18.
-Files from the parent working repository are not publication sources.
+The author-approved resubmission is the authority. Source migration changes figure paths only. After local validation, the author authorized updating the repository files. This authorization does not include a new tag or GitHub Release. Any later tagged APP release needs its own release manifest and verification.
